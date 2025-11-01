@@ -1,0 +1,25 @@
+import { DataSource } from 'typeorm';
+import * as dotenv from 'dotenv';
+
+dotenv.config();
+
+export default new DataSource({
+  type: 'mssql',
+  host: process.env.DB_HOST || 'localhost',
+  port: parseInt(process.env.DB_PORT || '1433'),
+  username: process.env.DB_USERNAME || '', // Empty for Windows Auth
+  password: process.env.DB_PASSWORD || '', // Empty for Windows Auth
+  database: process.env.DB_NAME || 'car rental management system',
+  schema: process.env.DB_SCHEMA || 'dbo',
+  entities: ['src/**/*.entity{.ts,.js}'],
+  migrations: ['src/migrations/*{.ts,.js}'],
+  options: {
+    encrypt: process.env.DB_ENCRYPT === 'true',
+    trustServerCertificate: process.env.DB_TRUST_CERT === 'true',
+    enableAnsiNullDefault: true,
+  },
+  extra: {
+    trustedConnection: true, // Add this for Windows Authentication
+    trustServerCertificate: true,
+  }
+});
